@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Named text styles */
+@utility heading-1 { font-size: var(--text-6xl); line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
+@utility heading-3 { font-size: var(--text-4xl); line-height: 2.5rem; font-weight: 600; letter-spacing: -0.025em; }
+@utility heading-4 { font-size: var(--text-3xl); line-height: 2.25rem; font-weight: 600; letter-spacing: -0.025em; }
+@utility heading-5 { font-size: var(--text-2xl); line-height: 2rem; font-weight: 600; }
+@utility title-1 { font-size: var(--text-xl); line-height: 1.75rem; font-weight: 500; }
+@utility title-4 { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 500; }
+@utility body-3 { font-size: var(--text-base); line-height: 1.5rem; font-weight: 400; }
+@utility body-6 { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 400; }
+@utility button-md { font-size: var(--text-base); line-height: 1.5rem; font-weight: 600; }
+@utility button-sm { font-size: var(--text-sm); line-height: 1.25rem; font-weight: 600; }
+@utility button-xsm { font-size: var(--text-xs); line-height: 1rem; font-weight: 600; }
+@utility caption-4 { font-size: var(--text-xs); line-height: 1rem; font-weight: 500; }
+@utility caption-5 { font-size: var(--text-xs); line-height: 1rem; font-weight: 400; }
+
+/* Hover, focus and press behaviour shared by all controls */
+@utility interactive {
+  transition-property: color, background-color, border-color, opacity, transform, translate, scale;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-base);
+  &:focus-visible { outline: 2px solid var(--color-cyan-400); outline-offset: 2px; }
+  &:active { transform: scale(0.98); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  section[id], #audit { scroll-margin-top: 6rem; }
+  body { background: var(--color-slate-950); color: var(--color-slate-100); }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 700ms var(--ease-base), transform 700ms var(--ease-base);
+}
+.reveal[data-shown="true"] { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transform: none; }
+}
